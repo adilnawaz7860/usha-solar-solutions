@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Usha Solar Solutions — Frontend-only Website
 
-## Getting Started
+Static-export Next.js (App Router) + TypeScript + Tailwind CSS + shadcn-style UI primitives + lucide-react + Motion + React Hook Form + Zod.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Production static export
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Output is written to `out/` — deploy that folder to any static host.
 
-## Learn More
+## Contact
 
-To learn more about Next.js, take a look at the following resources:
+- Phone / WhatsApp: `+91 9807821688` (`wa.me/919807821688`)
+- Instagram: `https://www.instagram.com/usha_solar_solutions`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+No backend, database, API routes, analytics, or cookies. All forms open WhatsApp with a URL-encoded prefilled message.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Where to edit content
 
-## Deploy on Vercel
+| File | What to edit |
+| --- | --- |
+| `data/config.ts` | Contact details, service area, site URL, **all estimator assumptions** |
+| `data/products.ts` | Typed product catalog (category, specs, descriptions) |
+| `data/services.ts` | English services copy and brand slots |
+| `data/types.ts` | TypeScript types for products and services |
+| `app/page.tsx` | Home copy and FAQ answers |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Placeholders you must fill before publishing
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See `PLACEHOLDERS.md` for the full checklist.

@@ -1,0 +1,65 @@
+import type { ServiceItem, BrandSlot } from "@/data/types";
+
+/**
+ * Services translated into simple English.
+ * NOTE: The source Hindi image was not readable by this model, so this list is
+ * editable placeholder copy based on the business category. Review and correct
+ * it against your actual image before publishing.
+ */
+export const SERVICES: ServiceItem[] = [
+  {
+    id: "s1",
+    titleEn: "Solar System Installation",
+    descEn: "Installation support for on-grid, off-grid, and hybrid rooftop systems for homes, shops, and farms. [PLACEHOLDER: confirm exact system types you offer]",
+    badgeEn: "Installation",
+    icon: "🏠",
+  },
+  {
+    id: "s2",
+    titleEn: "Solar Panels & BOS Equipment Supply",
+    descEn: "Supply of solar panels, inverters, batteries, mounting structures, cables, and accessories for end customers and local retailers.",
+    badgeEn: "Supply",
+    icon: "☀️",
+  },
+  {
+    id: "s3",
+    titleEn: "Service & Maintenance",
+    descEn: "System check-ups and maintenance support. [PLACEHOLDER: add your actual service scope]",
+    badgeEn: "Support",
+    icon: "🔧",
+  },
+  {
+    id: "s4",
+    titleEn: "Panel Cleaning",
+    descEn: "Cleaning support to help keep panels free of dust and debris. [PLACEHOLDER: confirm if you offer this]",
+    badgeEn: "Cleaning",
+    icon: "🧽",
+  },
+  {
+    id: "s5",
+    titleEn: "System Sizing & Consultation",
+    descEn: "Help choosing a system size based on your electricity usage and roof space.",
+    badgeEn: "Advisory",
+    icon: "📋",
+  },
+  {
+    id: "s6",
+    titleEn: "Government Scheme Guidance",
+    descEn: "General guidance on available central and state solar schemes. Eligibility and benefits depend on current official rules. [PLACEHOLDER: confirm your exact assistance scope]",
+    badgeEn: "Guidance",
+    icon: "📄",
+  },
+];
+
+/**
+ * PLACEHOLDER brand slots — do not publish brand names or partnership claims
+ * until you have confirmed which brands you actually stock and are authorised to sell.
+ */
+export const BRAND_SLOTS: BrandSlot[] = [
+  { name: "[PLACEHOLDER: Brand 1]", badge: "Add your brand" },
+  { name: "[PLACEHOLDER: Brand 2]", badge: "Add your brand" },
+  { name: "[PLACEHOLDER: Brand 3]", badge: "Add your brand" },
+  { name: "[PLACEHOLDER: Brand 4]", badge: "Add your brand" },
+  { name: "[PLACEHOLDER: Brand 5]", badge: "Add your brand" },
+  { name: "[PLACEHOLDER: Brand 6]", badge: "Add your brand" },
+];
