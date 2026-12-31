@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Sun, Zap, Home, BatteryCharging } from "lucide-react";
+import { Sun, Zap, Home, BatteryCharging, PanelTop } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 
 const STAGES = [
@@ -10,33 +10,41 @@ const STAGES = [
     title: "Sunlight",
     text: "Sunlight falls on your rooftop solar panels during the day.",
     icon: Sun,
-    color: "text-sun",
-    bg: "bg-sun/15",
+    color: "text-navy dark:text-sun",
+    bg: "bg-navy/10 dark:bg-sun/15",
   },
   {
     step: "02",
     title: "Solar Panels",
     text: "Panels convert sunlight into DC electricity.",
-    icon: Sun,
-    color: "text-navy",
-    bg: "bg-navy/10",
+    icon: PanelTop,
+    color: "text-navy dark:text-sun",
+    bg: "bg-navy/10 dark:bg-sun/15",
   },
   {
     step: "03",
     title: "Inverter",
     text: "The inverter converts DC into AC power for your appliances.",
     icon: Zap,
-    color: "text-navy",
-    bg: "bg-navy/10",
+    color: "text-navy dark:text-sun",
+    bg: "bg-navy/10 dark:bg-sun/15",
   },
   {
     step: "04",
     title: "Home & Battery",
     text: "Power runs your home; hybrid setups can store surplus in a battery.",
     icon: Home,
-    color: "text-leaf",
-    bg: "bg-leaf/10",
+    color: "text-leaf dark:text-emerald-400",
+    bg: "bg-leaf/10 dark:bg-emerald-400/15",
   },
+];
+
+const FLOW_NODES = [
+  { icon: Sun, label: "Sun" },
+  { icon: PanelTop, label: "Panels" },
+  { icon: Zap, label: "Inverter" },
+  { icon: Home, label: "Home" },
+  { icon: BatteryCharging, label: "Battery" },
 ];
 
 export default function EnergyFlow() {
@@ -53,30 +61,32 @@ export default function EnergyFlow() {
         </h2>
       </div>
 
-      {/* Animated energy flow line */}
-      <div className="relative mb-8 hidden overflow-hidden rounded-2xl border border-white/10 bg-white/5 px-6 py-5 md:block">
-        <svg viewBox="0 0 1000 60" className="h-14 w-full" role="img" aria-label="Energy flow: sun to panels to inverter to home and battery">
-          <defs>
-            <linearGradient id="flowGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#F5A300" />
-              <stop offset="50%" stopColor="#F5A300" />
-              <stop offset="100%" stopColor="#1F7A4D" />
-            </linearGradient>
-          </defs>
-          <path d="M 40 30 H 960" fill="none" stroke="url(#flowGrad)" strokeWidth="3" strokeDasharray="10 10" opacity="0.8">
-            {!reduceMotion && (
-              <animate attributeName="stroke-dashoffset" from="40" to="0" dur="1.6s" repeatCount="indefinite" />
-            )}
-          </path>
-          {[60, 300, 560, 820, 950].map((x, i) => (
-            <g key={x}>
-              <circle cx={x} cy="30" r="16" fill="#0F2A4A" stroke={i === 4 ? "#1F7A4D" : "#F5A300"} strokeWidth="2" />
-              <text x={x} y="35" textAnchor="middle" fontSize="14">
-                {["☀️", "☀️", "⚡", "🏠", "🔋"][i]}
-              </text>
-            </g>
+      {/* Animated energy flow line using Lucide icons */}
+      <div className="relative mb-8 hidden rounded-2xl border border-white/10 bg-white/5 px-6 py-5 md:block">
+        <div className="absolute left-12 right-12 top-1/2 h-0.5 -translate-y-1/2 overflow-hidden">
+          <div
+            className="h-full w-full bg-gradient-to-r from-sun via-sun to-leaf opacity-80"
+            style={
+              reduceMotion
+                ? undefined
+                : {
+                    backgroundImage:
+                      "repeating-linear-gradient(90deg, #F5A300 0 10px, transparent 10px 20px)",
+                    animation: "energy-flow 1.6s linear infinite",
+                  }
+            }
+          />
+        </div>
+        <ol className="relative grid grid-cols-5 items-center">
+          {FLOW_NODES.map(({ icon: Icon, label }) => (
+            <li key={label} className="flex flex-col items-center gap-1.5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-sun bg-navy text-sun">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span className="text-[11px] font-semibold text-white/85">{label}</span>
+            </li>
           ))}
-        </svg>
+        </ol>
       </div>
 
       <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

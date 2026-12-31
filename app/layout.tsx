@@ -64,9 +64,14 @@ export default function RootLayout({
     areaServed: "IN",
   };
 
+  const themeInitScript = `(function(){try{var s=localStorage.getItem('usha-solar-theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();`;
+
   return (
-    <html lang="en" className={`${figtree.variable} ${bricolage.variable}`}>
-      <body className="font-sans bg-coolwhite text-ink antialiased selection:bg-sun selection:text-navy">
+    <html lang="en" suppressHydrationWarning className={`${figtree.variable} ${bricolage.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="font-sans bg-bg text-fg antialiased selection:bg-sun selection:text-navy">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

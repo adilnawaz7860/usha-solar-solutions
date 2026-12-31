@@ -27,7 +27,7 @@ export const PRODUCTS: Product[] = [
       "Datasheet & warranty: [PLACEHOLDER: add exact manufacturer terms]",
     ],
     badge: "Category",
-    image: "☀️",
+    icon: "Sun",
   },
   {
     id: "panels-poly",
@@ -40,7 +40,7 @@ export const PRODUCTS: Product[] = [
       "Datasheet & warranty: [PLACEHOLDER: add exact manufacturer terms]",
     ],
     badge: "Category",
-    image: "☀️",
+    icon: "PanelTop",
   },
   {
     id: "inverters-ongrid",
@@ -53,7 +53,7 @@ export const PRODUCTS: Product[] = [
       "Monitoring & warranty: [PLACEHOLDER: add exact terms]",
     ],
     badge: "Category",
-    image: "🔌",
+    icon: "PlugZap",
   },
   {
     id: "inverters-hybrid",
@@ -66,7 +66,7 @@ export const PRODUCTS: Product[] = [
       "Warranty: [PLACEHOLDER: add exact manufacturer terms]",
     ],
     badge: "Category",
-    image: "⚡",
+    icon: "Zap",
   },
   {
     id: "batteries-tubular",
@@ -79,7 +79,7 @@ export const PRODUCTS: Product[] = [
       "Warranty: [PLACEHOLDER: add exact manufacturer terms]",
     ],
     badge: "Category",
-    image: "🔋",
+    icon: "BatteryFull",
   },
   {
     id: "batteries-lithium",
@@ -92,7 +92,7 @@ export const PRODUCTS: Product[] = [
       "Warranty: [PLACEHOLDER: add exact manufacturer terms]",
     ],
     badge: "Category",
-    image: "🔋",
+    icon: "BatteryCharging",
   },
   {
     id: "structures",
@@ -105,7 +105,7 @@ export const PRODUCTS: Product[] = [
       "Corrosion & wind rating: [PLACEHOLDER: add datasheet values]",
     ],
     badge: "Category",
-    image: "🏗️",
+    icon: "Blocks",
   },
   {
     id: "accessories",
@@ -118,7 +118,7 @@ export const PRODUCTS: Product[] = [
       "Pack sizes: [PLACEHOLDER: add drum / coil lengths]",
     ],
     badge: "Category",
-    image: "🔗",
+    icon: "Cable",
   },
   {
     id: "lights",
@@ -131,6 +131,6 @@ export const PRODUCTS: Product[] = [
       "Warranty: [PLACEHOLDER: add exact manufacturer terms]",
     ],
     badge: "Category",
-    image: "💡",
+    icon: "Lightbulb",
   },
 ];

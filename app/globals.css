@@ -1,19 +1,47 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --color-navy: #0F2A4A;
   --color-sun: #F5A300;
   --color-leaf: #1F7A4D;
   --color-coolwhite: #F7F9FC;
   --color-ink: #142033;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
   --font-sans: var(--font-figtree), system-ui, sans-serif;
   --font-heading: var(--font-bricolage), system-ui, sans-serif;
 }
 
+:root {
+  color-scheme: light;
+  --bg: #F7F9FC;
+  --surface: #FFFFFF;
+  --subtle: #F0F4F8;
+  --fg: #142033;
+  --muted: #475870;
+  --line: #D5DFEA;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0A1524;
+  --surface: #122238;
+  --subtle: #172B45;
+  --fg: #F7F9FC;
+  --muted: #B7C6D8;
+  --line: #294160;
+}
+
 @layer base {
   body {
-    background-color: #F7F9FC;
-    color: #142033;
+    background-color: var(--bg);
+    color: var(--fg);
   }
 
   h1, h2, h3, h4 {
@@ -50,9 +78,36 @@
   animation: ray-pulse 3.5s ease-in-out infinite;
 }
 
+@keyframes energy-flow {
+  from { background-position: 0 0; }
+  to { background-position: 20px 0; }
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; scale: 0.98; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+[data-state="open"].fixed.inset-0 {
+  animation: overlay-in 160ms ease-out;
+}
+
+/* Animate opacity + scale only; Tailwind v4 centers with the `translate` property,
+   so animating `transform: translate(...)` would cause the dialog to jump. */
+[data-state="open"].left-1\/2 {
+  animation: dialog-in 180ms ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-solar-spin,
-  .animate-ray-pulse {
+  .animate-ray-pulse,
+  [data-state="open"].left-1\/2,
+  [data-state="open"].fixed.inset-0 {
     animation: none;
   }
 }

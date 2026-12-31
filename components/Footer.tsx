@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Phone, MapPin } from "lucide-react";
+import { Phone, MapPin, Sun } from "lucide-react";
 import { CONTACT_INFO, whatsappLink } from "@/data/config";
 import { BRAND_SLOTS } from "@/data/services";
 import { InstagramIcon, WhatsappIcon } from "@/components/SocialIcons";
@@ -14,7 +14,9 @@ export default function Footer() {
         <div className="mb-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-3">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-sun text-navy font-bold">☀</span>
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-sun text-navy">
+                <Sun className="h-5 w-5" aria-hidden="true" />
+              </span>
               <span className="font-heading text-base font-extrabold text-white">
                 USHA <span className="text-sun">SOLAR</span> SOLUTIONS
               </span>
@@ -63,7 +65,7 @@ export default function Footer() {
 
           <div>
             <h2 className="mb-3 text-xs font-bold uppercase tracking-wider text-white">Brands Stocked</h2>
-            <p className="mb-2 text-[11px] text-white/70">[PLACEHOLDER: replace with the brands you actually sell]</p>
+            <p className="mb-2 text-[11px] text-white/70">Panels, inverters and batteries</p>
             <div className="flex flex-wrap gap-1.5">
               {BRAND_SLOTS.map((b) => (
                 <span key={b.name} className="rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] text-white/75">

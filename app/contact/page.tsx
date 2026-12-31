@@ -19,7 +19,7 @@ const contactSchema = z.object({
 type ContactFormValues = z.infer<typeof contactSchema>;
 
 const fieldClass =
-  "w-full rounded-xl border border-slate-200 bg-coolwhite px-4 py-2.5 text-xs font-medium text-ink placeholder:text-ink/45 focus:border-sun focus:outline-none";
+  "w-full rounded-xl border border-line bg-subtle px-4 py-2.5 text-xs font-medium text-fg placeholder:text-muted focus:border-sun focus:outline-none";
 
 export default function ContactPage() {
   const {
@@ -51,11 +51,11 @@ export default function ContactPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 lg:px-8">
       <header className="max-w-3xl space-y-3">
-        <span className="text-xs font-bold uppercase tracking-wider text-leaf">Contact us</span>
-        <h1 className="font-heading text-3xl font-extrabold text-navy sm:text-5xl">
+        <span className="text-xs font-bold uppercase tracking-wider text-leaf dark:text-emerald-400">Contact us</span>
+        <h1 className="font-heading text-3xl font-extrabold text-fg sm:text-5xl">
           Get in touch with Usha Solar Solutions
         </h1>
-        <p className="text-sm leading-relaxed text-ink/70">
+        <p className="text-sm leading-relaxed text-muted">
           Call, WhatsApp, message on Instagram, or use the enquiry form — it opens WhatsApp with your details prefilled.
         </p>
       </header>
@@ -81,7 +81,7 @@ export default function ContactPage() {
             rel="noopener noreferrer"
             className="flex items-center gap-4 rounded-2xl bg-leaf p-5 text-white transition-colors hover:bg-leaf/95"
           >
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface/15">
               <WhatsappIcon className="h-5 w-5" />
             </span>
             <span>
@@ -94,48 +94,48 @@ export default function ContactPage() {
             href={CONTACT_INFO.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 text-ink transition-colors hover:border-sun"
+            className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-5 text-fg transition-colors hover:border-sun"
           >
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sun/10 text-navy">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sun/10 text-fg">
               <InstagramIcon className="h-5 w-5" />
             </span>
             <span>
-              <span className="block text-[11px] font-bold uppercase tracking-wider text-ink/70">Instagram</span>
+              <span className="block text-[11px] font-bold uppercase tracking-wider text-muted">Instagram</span>
               <span className="font-heading text-base font-bold">{CONTACT_INFO.instagramHandle}</span>
             </span>
           </a>
 
-          <div className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-coolwhite text-navy">
+          <div className="flex items-start gap-4 rounded-2xl border border-line bg-surface p-5">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-subtle text-fg">
               <MapPin className="h-5 w-5" />
             </span>
             <span>
-              <span className="block text-[11px] font-bold uppercase tracking-wider text-ink/70">Address / service area</span>
-              <span className="mt-0.5 block text-xs leading-relaxed text-ink/75">{CONTACT_INFO.locationPlaceholder}</span>
+              <span className="block text-[11px] font-bold uppercase tracking-wider text-muted">Address / service area</span>
+              <span className="mt-0.5 block text-xs leading-relaxed text-fg/75">{CONTACT_INFO.locationPlaceholder}</span>
             </span>
           </div>
         </div>
 
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9 lg:col-span-7">
-          <h2 className="font-heading text-xl font-bold text-navy sm:text-2xl">Send an enquiry</h2>
-          <p className="mt-1 text-xs text-ink/65">Your message will be handed off to WhatsApp — nothing is stored on this website.</p>
+        <div className="rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-9 lg:col-span-7">
+          <h2 className="font-heading text-xl font-bold text-fg sm:text-2xl">Send an enquiry</h2>
+          <p className="mt-1 text-xs text-fg/65">Your message will be handed off to WhatsApp — nothing is stored on this website.</p>
 
           <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="c-name" className="mb-1 block text-xs font-semibold text-ink">Your name *</label>
+                <label htmlFor="c-name" className="mb-1 block text-xs font-semibold text-fg">Your name *</label>
                 <input id="c-name" {...register("name")} placeholder="Your name" className={fieldClass} />
                 {errors.name && <p className="mt-1 text-[11px] text-red-700">{errors.name.message}</p>}
               </div>
               <div>
-                <label htmlFor="c-phone" className="mb-1 block text-xs font-semibold text-ink">Phone / WhatsApp *</label>
+                <label htmlFor="c-phone" className="mb-1 block text-xs font-semibold text-fg">Phone / WhatsApp *</label>
                 <input id="c-phone" type="tel" {...register("phone")} placeholder="9807821688" className={fieldClass} />
                 {errors.phone && <p className="mt-1 text-[11px] text-red-700">{errors.phone.message}</p>}
               </div>
             </div>
 
             <div>
-              <label htmlFor="c-type" className="mb-1 block text-xs font-semibold text-ink">Enquiry type</label>
+              <label htmlFor="c-type" className="mb-1 block text-xs font-semibold text-fg">Enquiry type</label>
               <select id="c-type" {...register("enquiryType")} className={fieldClass}>
                 <option>Residential / home solar</option>
                 <option>Shop / commercial solar</option>
@@ -147,7 +147,7 @@ export default function ContactPage() {
             </div>
 
             <div>
-              <label htmlFor="c-message" className="mb-1 block text-xs font-semibold text-ink">Your message *</label>
+              <label htmlFor="c-message" className="mb-1 block text-xs font-semibold text-fg">Your message *</label>
               <textarea
                 id="c-message"
                 rows={4}

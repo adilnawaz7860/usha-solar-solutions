@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Sun, Phone, Menu, X } from "lucide-react";
 import { CONTACT_INFO, whatsappLink } from "@/data/config";
 import { WhatsappIcon } from "@/components/SocialIcons";
+import ThemeToggle from "@/components/ThemeToggle";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -43,6 +44,7 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2.5 lg:flex">
+          <ThemeToggle />
           <a
             href={`tel:${CONTACT_INFO.phone}`}
             className="flex items-center gap-2 rounded-lg border border-white/20 px-3 py-2 text-xs font-semibold transition-colors hover:bg-white/10"
@@ -61,16 +63,19 @@ export default function Navbar() {
           </a>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setIsOpen((v) => !v)}
-          aria-expanded={isOpen}
-          aria-controls="mobile-menu"
-          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="rounded-lg border border-white/20 p-2 text-white md:hidden"
-        >
-          {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setIsOpen((v) => !v)}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="rounded-lg border border-white/20 p-2 text-white"
+          >
+            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       <div

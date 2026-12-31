@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useCallback } from "react";
-import { Sun, Moon, Zap, Battery } from "lucide-react";
+import { Sun, Moon, Zap, Battery, BatteryCharging, House } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 
 export default function HeroSunWidget() {
@@ -214,7 +214,11 @@ export default function HeroSunWidget() {
               )}
             </path>
             <circle cx="400" cy="135" r="16" fill="#0F2A4A" stroke={isNight ? "#64748b" : "#1F7A4D"} strokeWidth="2" />
-            <text x="400" y="139" textAnchor="middle" fontSize="14">{isNight ? "🔋" : "🏠"}</text>
+            {isNight ? (
+              <BatteryCharging x={391} y={126} width={18} height={18} color="#F5A300" aria-hidden="true" />
+            ) : (
+              <House x={391} y={126} width={18} height={18} color="#F7F9FC" aria-hidden="true" />
+            )}
             <text x="400" y="162" textAnchor="middle" fontSize="8" fill="#d7e2ee" fontFamily="sans-serif">
               {isNight ? "Battery backup" : "Home powered"}
             </text>

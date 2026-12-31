@@ -22,7 +22,7 @@ const dealerSchema = z.object({
 type DealerFormValues = z.infer<typeof dealerSchema>;
 
 const fieldClass =
-  "w-full rounded-xl border border-slate-200 bg-coolwhite px-4 py-2.5 text-xs font-medium text-ink placeholder:text-ink/45 focus:border-sun focus:outline-none";
+  "w-full rounded-xl border border-line bg-subtle px-4 py-2.5 text-xs font-medium text-fg placeholder:text-muted focus:border-sun focus:outline-none";
 
 export default function DealersPage() {
   const {
@@ -61,32 +61,32 @@ export default function DealersPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-14 px-4 py-12 sm:px-6 lg:px-8">
       <header className="max-w-3xl space-y-3">
-        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-leaf">
+        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-leaf dark:text-emerald-400">
           <Store className="h-4 w-4" /> For local retailers & dealers
         </span>
-        <h1 className="font-heading text-3xl font-extrabold text-navy sm:text-5xl">
+        <h1 className="font-heading text-3xl font-extrabold text-fg sm:text-5xl">
           Buy solar equipment as our retail partner
         </h1>
-        <p className="text-sm leading-relaxed text-ink/70">
+        <p className="text-sm leading-relaxed text-muted">
           Local shop owners, electrical contractors and dealers can send a bulk requirement for solar panels, inverters, batteries, structures and accessories. Your enquiry opens WhatsApp with all details prefilled.
         </p>
       </header>
 
       <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
         {/* Bulk enquiry form */}
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9 lg:col-span-7">
-          <h2 className="font-heading text-xl font-bold text-navy sm:text-2xl">Bulk enquiry form</h2>
-          <p className="mt-1 text-xs text-ink/65">Fields marked * are required. No account or backend needed.</p>
+        <div className="rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-9 lg:col-span-7">
+          <h2 className="font-heading text-xl font-bold text-fg sm:text-2xl">Bulk enquiry form</h2>
+          <p className="mt-1 text-xs text-muted">Fields marked * are required. No account or backend needed.</p>
 
           <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="shopName" className="mb-1 block text-xs font-semibold text-ink">Shop / business name *</label>
+                <label htmlFor="shopName" className="mb-1 block text-xs font-semibold text-fg">Shop / business name *</label>
                 <input id="shopName" {...register("shopName")} placeholder="e.g. Your Electricals" className={fieldClass} />
                 {errors.shopName && <p className="mt-1 text-[11px] text-red-700">{errors.shopName.message}</p>}
               </div>
               <div>
-                <label htmlFor="city" className="mb-1 block text-xs font-semibold text-ink">City / district *</label>
+                <label htmlFor="city" className="mb-1 block text-xs font-semibold text-fg">City / district *</label>
                 <input id="city" {...register("city")} placeholder="e.g. Your City" className={fieldClass} />
                 {errors.city && <p className="mt-1 text-[11px] text-red-700">{errors.city.message}</p>}
               </div>
@@ -94,12 +94,12 @@ export default function DealersPage() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="contactPerson" className="mb-1 block text-xs font-semibold text-ink">Contact person *</label>
+                <label htmlFor="contactPerson" className="mb-1 block text-xs font-semibold text-fg">Contact person *</label>
                 <input id="contactPerson" {...register("contactPerson")} placeholder="Your name" className={fieldClass} />
                 {errors.contactPerson && <p className="mt-1 text-[11px] text-red-700">{errors.contactPerson.message}</p>}
               </div>
               <div>
-                <label htmlFor="phone" className="mb-1 block text-xs font-semibold text-ink">Mobile / WhatsApp *</label>
+                <label htmlFor="phone" className="mb-1 block text-xs font-semibold text-fg">Mobile / WhatsApp *</label>
                 <input id="phone" type="tel" {...register("phone")} placeholder="9807821688" className={fieldClass} />
                 {errors.phone && <p className="mt-1 text-[11px] text-red-700">{errors.phone.message}</p>}
               </div>
@@ -107,7 +107,7 @@ export default function DealersPage() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="products" className="mb-1 block text-xs font-semibold text-ink">Products interested in</label>
+                <label htmlFor="products" className="mb-1 block text-xs font-semibold text-fg">Products interested in</label>
                 <select id="products" {...register("products")} className={fieldClass}>
                   <option>Solar Panels</option>
                   <option>Inverters (On-Grid / Hybrid)</option>
@@ -118,7 +118,7 @@ export default function DealersPage() {
                 </select>
               </div>
               <div>
-                <label htmlFor="quantity" className="mb-1 block text-xs font-semibold text-ink">Approximate quantity</label>
+                <label htmlFor="quantity" className="mb-1 block text-xs font-semibold text-fg">Approximate quantity</label>
                 <select id="quantity" {...register("quantity")} className={fieldClass}>
                   <option>Under 10 units</option>
                   <option>10-50 units</option>
@@ -160,17 +160,17 @@ export default function DealersPage() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-slate-200 bg-white p-7">
-            <h2 className="font-heading text-base font-bold text-navy">Brands stocked</h2>
-            <p className="mt-1 text-[11px] text-ink/70">[PLACEHOLDER: list the actual brands you supply]</p>
+          <div className="rounded-3xl border border-line bg-surface p-7">
+            <h2 className="font-heading text-base font-bold text-fg">Brands stocked</h2>
+            <p className="mt-1 text-[11px] text-muted">Popular Indian solar brands for retail supply</p>
             <div className="mt-4 flex flex-wrap gap-2">
               {BRAND_SLOTS.map((b) => (
-                <span key={b.name} className="rounded-lg border border-slate-200 bg-coolwhite px-3 py-1.5 text-xs font-medium text-ink/80">
+                <span key={b.name} className="rounded-lg border border-line bg-subtle px-3 py-1.5 text-xs font-medium text-fg/80">
                   {b.name}
                 </span>
               ))}
             </div>
-            <p className="mt-5 flex items-center gap-1.5 text-xs font-semibold text-leaf">
+            <p className="mt-5 flex items-center gap-1.5 text-xs font-semibold text-leaf dark:text-emerald-400">
               <CheckCircle2 className="h-4 w-4" /> Want to see the full catalog?
             </p>
             <Button asChild variant="ghost" size="sm" className="mt-1 px-0">

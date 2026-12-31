@@ -19,7 +19,7 @@ I could not read the attached Hindi image (`image.png` is not in this workspace,
 - [ ] Add your real SKUs, availability and datasheet values (no prices or warranties are stated on the site)
 
 ## 4. Brands
-- [ ] Replace the six `[PLACEHOLDER: Brand N]` slots in `BRAND_SLOTS` (`data/services.ts`) with the brands you genuinely stock
+- [ ] Review the pre-filled Indian brand list in `BRAND_SLOTS` (`data/services.ts`) — keep only the brands you genuinely stock, and add any others you sell
 - [ ] Only add "authorised partner" wording if you have written authorisation
 
 ## 5. Savings estimator assumptions (all in `data/config.ts`)

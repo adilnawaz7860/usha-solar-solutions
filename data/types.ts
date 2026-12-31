@@ -1,3 +1,5 @@
+import type { IconName } from "@/data/icons";
+
 export type ProductCategory =
   | "Panels"
   | "Inverters"
@@ -14,7 +16,7 @@ export interface Product {
   /** Editable placeholder specs — replace with your actual product datasheets */
   specifications: string[];
   badge?: string;
-  image: string;
+  icon: IconName;
 }
 
 export interface ServiceItem {
@@ -22,7 +24,7 @@ export interface ServiceItem {
   titleEn: string;
   descEn: string;
   badgeEn: string;
-  icon: string;
+  icon: IconName;
 }
 
 export interface BrandSlot {
